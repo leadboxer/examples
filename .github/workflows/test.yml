@@ -1,0 +1,69 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '20 6 * * 1' # Monday morning, also against the live API
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lookups:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -r lookups/python/requirements.txt
+      - run: python tests/test_lookups.py
+      - name: Against the live API
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          LEADBOXER_API_KEY: ${{ secrets.LEADBOXER_API_KEY }}
+          LEADBOXER_TEST_EMAIL: ${{ secrets.LEADBOXER_TEST_EMAIL }}
+        run: python tests/test_lookups.py --live
+      - name: The Postman collection matches the live API spec
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          python postman/make_collection.py
+          git diff --stat --exit-code postman || { echo "The API changed. Run postman/make_collection.py and commit the result."; exit 1; }
+
+  starters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: nextjs-enrich-signup, check: npm run build }
+          - { folder: cloudflare-worker-visitor-company, check: npm run check }
+    defaults:
+      run:
+        working-directory: starters/${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: ${{ matrix.check }}
+
+  webhooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: starters/fastapi-webhooks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest -q

@@ -1,0 +1,3876 @@
+{
+  "info": {
+    "name": "LeadBoxer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Every call of the LeadBoxer API. Set the variable `apiKey` first. Free key: https://signup.leadboxer.com/?from=examples-postman\n\nCalls work on your real account, so creating, changing or deleting something is real."
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "x-api-key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.leadboxer.com"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    },
+    {
+      "key": "datasetId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Lookup API",
+      "item": [
+        {
+          "name": "Company Enrichment (Domain Lookup)",
+          "request": {
+            "method": "GET",
+            "description": "Retrieve organization details associated with a domain name. Provide a clean domain name (e.g., leadboxer.com) without protocol or www prefix.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization core details\n- organizationName\n- organizationDomain\n- organizationDomainAliases\n- organizationType\n- organizationStatus\n- organizationSource\n- organizationReportDate\n\nOrganization description\n- organizationDescription\n- organizationDescriptionShort\n\nOrganization industry & size\n- organizationIndustryCode\n- organizationIndustryGroup\n- organizationIndustryName\n- organizationEmployeeCountRangeCode\n- organizationEmployeeCountRangeName\n\nOrganization address\n- organizationAddress.organizationStreetName\n- organizationAddress.organizationCity\n- organizationAddress.organizationState\n- organizationAddress.organizationPostalCode\n- organizationAddress.organizationCountry\n- organizationAddress.organizationCountryCode\n- organizationAddress.organizationPhone\n\nOrganization social links\n- organizationSocialLinks.organizationLinkedinUrl\n\nOrganization specialties\n- organizationSpecialties",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/domain-lookup?domain=leadboxer.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "domain-lookup"
+              ],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "leadboxer.com",
+                  "description": "Domain name to lookup (e.g., leadboxer.com)",
+                  "disabled": false
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "Successfully retrieved organization information",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Retrieve organization details associated with a domain name. Provide a clean domain name (e.g., leadboxer.com) without protocol or www prefix.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization core details\n- organizationName\n- organizationDomain\n- organizationDomainAliases\n- organizationType\n- organizationStatus\n- organizationSource\n- organizationReportDate\n\nOrganization description\n- organizationDescription\n- organizationDescriptionShort\n\nOrganization industry & size\n- organizationIndustryCode\n- organizationIndustryGroup\n- organizationIndustryName\n- organizationEmployeeCountRangeCode\n- organizationEmployeeCountRangeName\n\nOrganization address\n- organizationAddress.organizationStreetName\n- organizationAddress.organizationCity\n- organizationAddress.organizationState\n- organizationAddress.organizationPostalCode\n- organizationAddress.organizationCountry\n- organizationAddress.organizationCountryCode\n- organizationAddress.organizationPhone\n\nOrganization social links\n- organizationSocialLinks.organizationLinkedinUrl\n\nOrganization specialties\n- organizationSpecialties",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/domain-lookup?domain=leadboxer.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "domain-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "domain",
+                      "value": "leadboxer.com",
+                      "description": "Domain name to lookup (e.g., leadboxer.com)",
+                      "disabled": false
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"organizationAddress\": {\n    \"organizationPostalCode\": \"1756\",\n    \"organizationCity\": \"Sofia\",\n    \"organizationState\": \"Sofia\",\n    \"organizationPhone\": \"+359 2 408 5888\",\n    \"organizationCountryCode\": \"BG\",\n    \"organizationStreetName\": \"Bulevard Sv. Kliment Ohridski 148\",\n    \"organizationCountry\": \"Bulgaria\"\n  },\n  \"organizationDescription\": \"Parcel Hive specializes in the design and production of high-quality, efficient, and visually appealing Smart Delivery Solutions. We offer a comprehensive, end-to-end service that encompasses everything from concept development to production, software integration, logistical deployment, installation services, and round-the-clock maintenance and support. Our commitment is to ensure our products remain current, efficient, and reliable. With the ambition to become the global leader in the delivery and maintenance of Automated Parcel Terminals, we continuously invest in innovation to not only meet but exceed industry standards. We provide scalable electronic lockers tailored to fit and serve a wide range of environments and needs. Our solutions are deployed in apartment complexes, retail locations, e-commerce hubs, office buildings, university campuses, amusement parks, and other high-traffic areas. Our smart storage compartments are crafted from high-quality, durable materials designed to withstand even the most challenging public environments. They offer secure, reliable storage with cutting-edge anti-theft technology to safeguard your business. CyberHive™—our proprietary software solution—is engineered to meet our customers' diverse needs. It is designed for multi-platform usage, delivering an efficient storage management system and remote support to ensure seamless operation.\",\n  \"organizationDescriptionShort\": \"Parcel Hive designs and produces high-quality, efficient Smart Delivery Solutions, specializing in smart parcel lockers.\",\n  \"organizationDomain\": \"parcelhive.net\",\n  \"organizationDomainAliases\": [\n    \"parcelhive.net\"\n  ],\n  \"organizationEmployeeCountRangeCode\": \"E\",\n  \"organizationEmployeeCountRangeName\": \"201-500\",\n  \"organizationIndustryCode\": \"147\",\n  \"organizationIndustryGroup\": \"Manufacturing\",\n  \"organizationIndustryName\": \"Automation Machinery Manufacturing\",\n  \"organizationName\": \"Parcel Hive\",\n  \"organizationReportDate\": \"2025-10-14\",\n  \"organizationSocialLinks\": {\n    \"organizationLinkedinUrl\": \"linkedin.com/company/parcel-hive\"\n  },\n  \"organizationSource\": \"GGL_PLC\",\n  \"organizationSpecialties\": [\n    \"Logistics Companies\",\n    \"click and collect\",\n    \"parcel locker\",\n    \"smart lockers\",\n    \"Refrigerated Lockers\",\n    \"parcel lockers\",\n    \"parcel terminals\",\n    \"B2B Terminals\",\n    \"City Terminals\",\n    \"Commercial Buildings Terminals\",\n    \"E-Commerce Terminals\",\n    \"Food Warmer Lockers\",\n    \"Fresh Lockers\",\n    \"Frozen Lockers\",\n    \"Hospital Terminals\",\n    \"Indoor Terminals\",\n    \"Key Keeper Locker\",\n    \"Outdoor Terminals\",\n    \"University Terminals\",\n    \"smart terminals\",\n    \"Retailers Terminals\"\n  ],\n  \"organizationStatus\": \"OPERATIONAL\",\n  \"organizationType\": \"private\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Email Lookup (GET)",
+          "request": {
+            "method": "GET",
+            "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/email-lookup?email=jane.doe@leadboxer.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "email-lookup"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "jane.doe@leadboxer.com",
+                  "description": "Email address of the contact to enrich",
+                  "disabled": false
+                },
+                {
+                  "key": "firstName",
+                  "value": "",
+                  "description": "First name of the contact (optional hint)",
+                  "disabled": true
+                },
+                {
+                  "key": "lastName",
+                  "value": "",
+                  "description": "Last name of the contact (optional hint)",
+                  "disabled": true
+                },
+                {
+                  "key": "companyName",
+                  "value": "",
+                  "description": "Name of the company the contact works for (optional hint)",
+                  "disabled": true
+                },
+                {
+                  "key": "companyDomain",
+                  "value": "",
+                  "description": "Domain of the company the contact works for (optional hint)",
+                  "disabled": true
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "Successfully retrieved contact profile",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/email-lookup?email=jane.doe@leadboxer.com",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "email-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "jane.doe@leadboxer.com",
+                      "description": "Email address of the contact to enrich",
+                      "disabled": false
+                    },
+                    {
+                      "key": "firstName",
+                      "value": "",
+                      "description": "First name of the contact (optional hint)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "",
+                      "description": "Last name of the contact (optional hint)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "companyName",
+                      "value": "",
+                      "description": "Name of the company the contact works for (optional hint)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "companyDomain",
+                      "value": "",
+                      "description": "Domain of the company the contact works for (optional hint)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"email\": \"jane.doe@leadboxer.com\",\n  \"fullName\": \"Jane Doe\",\n  \"headline\": \"Head of Marketing at LeadBoxer\",\n  \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n  \"seniority\": \"Senior\",\n  \"jobFunction\": \"Marketing\",\n  \"location\": \"Amsterdam, North Holland, Netherlands\",\n  \"languages\": [\n    {\n      \"name\": \"English\",\n      \"proficiency\": \"Native or bilingual proficiency\"\n    }\n  ],\n  \"experience\": [\n    {\n      \"title\": \"Head of Marketing\",\n      \"companyName\": \"LeadBoxer\",\n      \"startYear\": 2021,\n      \"current\": true\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Email Lookup",
+          "request": {
+            "method": "POST",
+            "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/email-lookup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "email-lookup"
+              ],
+              "query": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"jane.doe@leadboxer.com\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"companyName\": \"LeadBoxer\",\n  \"companyDomain\": \"leadboxer.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Successfully retrieved contact profile",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/email-lookup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "email-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"jane.doe@leadboxer.com\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"companyName\": \"LeadBoxer\",\n  \"companyDomain\": \"leadboxer.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"email\": \"jane.doe@leadboxer.com\",\n  \"fullName\": \"Jane Doe\",\n  \"headline\": \"Head of Marketing at LeadBoxer\",\n  \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n  \"seniority\": \"Senior\",\n  \"jobFunction\": \"Marketing\",\n  \"location\": \"Amsterdam, North Holland, Netherlands\",\n  \"languages\": [\n    {\n      \"name\": \"English\",\n      \"proficiency\": \"Native or bilingual proficiency\"\n    }\n  ],\n  \"experience\": [\n    {\n      \"title\": \"Head of Marketing\",\n      \"companyName\": \"LeadBoxer\",\n      \"startYear\": 2021,\n      \"current\": true\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "IP to Company Lookup",
+          "request": {
+            "method": "GET",
+            "description": "Retrieve detailed information about an IP address, including organization, geolocation, ISP details, and metadata.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization fields\n- ipDomain\n- ipOrganization\n\nGeo location fields\n- ipCountryName\n- ipCountryCode\n- ipRegionName\n- ipCity\n- ipSubContinent\n- ipLatitude\n- ipLongitude\n- ipTimezone\n\nIP address details\n- ipIsp\n- ipRange\n- ipUsageType\n\nMeta data\n- searchIp\n- searchResponseTimeMs",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ip-lookup?ip=8.8.8.8",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "ip-lookup"
+              ],
+              "query": [
+                {
+                  "key": "ip",
+                  "value": "8.8.8.8",
+                  "description": "IP address to lookup (IPv4|IPv6 format)",
+                  "disabled": false
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "Successfully retrieved IP information",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Retrieve detailed information about an IP address, including organization, geolocation, ISP details, and metadata.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization fields\n- ipDomain\n- ipOrganization\n\nGeo location fields\n- ipCountryName\n- ipCountryCode\n- ipRegionName\n- ipCity\n- ipSubContinent\n- ipLatitude\n- ipLongitude\n- ipTimezone\n\nIP address details\n- ipIsp\n- ipRange\n- ipUsageType\n\nMeta data\n- searchIp\n- searchResponseTimeMs",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/ip-lookup?ip=8.8.8.8",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "ip-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "ip",
+                      "value": "8.8.8.8",
+                      "description": "IP address to lookup (IPv4|IPv6 format)",
+                      "disabled": false
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"ipRange\": \"193.8.9.0/24\",\n  \"ipCountryCode\": \"CH\",\n  \"ipCountryName\": \"Switzerland\",\n  \"ipSubContinent\": \"Western Europe\",\n  \"ipRegionName\": \"Basel-Stadt\",\n  \"ipCity\": \"Basel\",\n  \"ipLatitude\": \"47.5586\",\n  \"ipLongitude\": \"7.57401\",\n  \"ipTimezone\": \"Europe/Zurich\",\n  \"ipIsp\": \"BNP Paribas S.A.\",\n  \"ipOrganization\": \"BNP Paribas S.A.\",\n  \"ipDomain\": \"group.bnpparibas\",\n  \"ipUsageType\": \"COM\",\n  \"searchIp\": \"193.8.9.0\",\n  \"searchResponseTimeMs\": 165\n}"
+            }
+          ]
+        },
+        {
+          "name": "Persona Email Lookup",
+          "request": {
+            "method": "POST",
+            "description": "Find the work email address of a person: send a LinkedIn profile URL, or first name, last name and company domain. Use it with the people returned by POST /v1/persona-lookup.\n\nAvailable on every plan. Credits are only consumed when an email is found. On the Free plan (50 emails a month) and the free trial (250 emails a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/persona-email-lookup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "persona-email-lookup"
+              ],
+              "query": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"domain\": \"leadboxer.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Work email found",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Find the work email address of a person: send a LinkedIn profile URL, or first name, last name and company domain. Use it with the people returned by POST /v1/persona-lookup.\n\nAvailable on every plan. Credits are only consumed when an email is found. On the Free plan (50 emails a month) and the free trial (250 emails a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/persona-email-lookup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "persona-email-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"domain\": \"leadboxer.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"email\": \"jane.doe@leadboxer.com\",\n  \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Persona Lookup (GET)",
+          "request": {
+            "method": "GET",
+            "description": "Same as POST /v1/persona-lookup, with the domain, job titles and filters as query parameters, for consistency with the IP and domain lookups. Pass several job titles comma-separated or as repeated parameters. Available on every plan. Credits are only consumed when at least one person is found. On the Free plan (200 people a month) and the free trial (1,000 people a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/persona-lookup?domain=leadboxer.com&jobTitles=CEO,Head of Marketing",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "persona-lookup"
+              ],
+              "query": [
+                {
+                  "key": "domain",
+                  "value": "leadboxer.com",
+                  "description": "Domain of the company",
+                  "disabled": false
+                },
+                {
+                  "key": "jobTitles",
+                  "value": "CEO,Head of Marketing",
+                  "description": "Job titles of the persona, comma-separated or repeated",
+                  "disabled": false
+                },
+                {
+                  "key": "yearsOfExperience",
+                  "value": "6_10,10",
+                  "description": "Optional years of experience filter: 0_1, 1_2, 3_5, 6_10, 10",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "description": "Maximum number of people to return (1-25, default 10)",
+                  "disabled": true
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "People who match the persona",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Same as POST /v1/persona-lookup, with the domain, job titles and filters as query parameters, for consistency with the IP and domain lookups. Pass several job titles comma-separated or as repeated parameters. Available on every plan. Credits are only consumed when at least one person is found. On the Free plan (200 people a month) and the free trial (1,000 people a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/persona-lookup?domain=leadboxer.com&jobTitles=CEO,Head of Marketing",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "persona-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "domain",
+                      "value": "leadboxer.com",
+                      "description": "Domain of the company",
+                      "disabled": false
+                    },
+                    {
+                      "key": "jobTitles",
+                      "value": "CEO,Head of Marketing",
+                      "description": "Job titles of the persona, comma-separated or repeated",
+                      "disabled": false
+                    },
+                    {
+                      "key": "yearsOfExperience",
+                      "value": "6_10,10",
+                      "description": "Optional years of experience filter: 0_1, 1_2, 3_5, 6_10, 10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Maximum number of people to return (1-25, default 10)",
+                      "disabled": true
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"domain\": \"example.com\",\n  \"total\": 1,\n  \"people\": [\n    {\n      \"fullName\": \"Jane Doe\",\n      \"title\": \"Head of Marketing\",\n      \"headline\": \"Head of Marketing at Example\",\n      \"location\": \"Amsterdam, North Holland, Netherlands\",\n      \"country\": \"Netherlands\",\n      \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n      \"workEmailAvailable\": true\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Persona Lookup",
+          "request": {
+            "method": "POST",
+            "description": "Find the people at a company who match a persona: send the company domain and the persona's job titles, optionally a years-of-experience filter. Returns up to 25 people (default 10) with name, title, location and LinkedIn URL. Emails are not included; get the work email of a person with POST /v1/persona-email-lookup.\n\nAvailable on every plan. Credits are only consumed when at least one person is found. On the Free plan (200 people a month) and the free trial (1,000 people a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/persona-lookup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "persona-lookup"
+              ],
+              "query": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": \"leadboxer.com\",\n  \"jobTitles\": [\n    \"CEO\",\n    \"Head of Marketing\"\n  ],\n  \"yearsOfExperience\": [\n    \"6_10\",\n    \"10\"\n  ],\n  \"limit\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "People who match the persona",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Find the people at a company who match a persona: send the company domain and the persona's job titles, optionally a years-of-experience filter. Returns up to 25 people (default 10) with name, title, location and LinkedIn URL. Emails are not included; get the work email of a person with POST /v1/persona-email-lookup.\n\nAvailable on every plan. Credits are only consumed when at least one person is found. On the Free plan (200 people a month) and the free trial (1,000 people a month) a monthly cap applies; once reached, the endpoint answers 403 with an upgrade message.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/persona-lookup",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "persona-lookup"
+                  ],
+                  "query": [
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset ID to associate with the operation’s credit. If not specified, a dataset linked to the account will be selected.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"domain\": \"leadboxer.com\",\n  \"jobTitles\": [\n    \"CEO\",\n    \"Head of Marketing\"\n  ],\n  \"yearsOfExperience\": [\n    \"6_10\",\n    \"10\"\n  ],\n  \"limit\": 10\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"domain\": \"leadboxer.com\",\n  \"total\": 1,\n  \"people\": [\n    {\n      \"fullName\": \"Jane Doe\",\n      \"title\": \"Head of Marketing\",\n      \"headline\": \"Head of Marketing at LeadBoxer\",\n      \"location\": \"Amsterdam, North Holland, Netherlands\",\n      \"country\": \"Netherlands\",\n      \"linkedinUrl\": \"https://www.linkedin.com/in/janedoe\",\n      \"workEmailAvailable\": true\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Credit Management",
+      "item": [
+        {
+          "name": "Get Credit Grants",
+          "request": {
+            "method": "GET",
+            "description": "",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/credits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "credits"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/management/credits",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "management",
+                    "credits"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"creditsGranted\": 25000,\n      \"creditsUsed\": 1240,\n      \"creditsAvailable\": 23760,\n      \"source\": \"Free Monthly\",\n      \"effectiveAt\": \"2026-12-01T00:00:00Z\",\n      \"expiresAt\": \"2027-01-01T00:00:00Z\"\n    }\n  ],\n  \"metaData\": {\n    \"totalAvailable\": 23760\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Custom Tracking Domains",
+      "item": [
+        {
+          "name": "Add Custom Tracking Domain",
+          "request": {
+            "method": "POST",
+            "description": "Adds a custom tracking domain to the dataset and triggers the certificate generation process. <br/><br/><b>Note:</b> This operation may take several minutes to complete.<br/><br/>The response indicates whether the request resulted in an error, completed successfully, or requires additional DNS configuration.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/ctd/add",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "ctd",
+                "add"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ctd\": \"track.companyname.com\",\n  \"datasetId\": \"\",\n  \"description\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Indicates the result of adding a custom tracking domain.<br/>Response code 0 indicates success, while response code -1 indicates failure; details are provided in the responseMessage.",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Adds a custom tracking domain to the dataset and triggers the certificate generation process. <br/><br/><b>Note:</b> This operation may take several minutes to complete.<br/><br/>The response indicates whether the request resulted in an error, completed successfully, or requires additional DNS configuration.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/management/ctd/add",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "management",
+                    "ctd",
+                    "add"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ctd\": \"track.companyname.com\",\n  \"datasetId\": \"\",\n  \"description\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"responseCode\": 0,\n  \"responseMessage\": \"Successfully added the track.example.com as the custom tracking domain.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Custom Tracking Domain by Dataset ID",
+          "request": {
+            "method": "PUT",
+            "description": "Update custom tracking domain entry for the given dataset Id and ctd.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/ctd/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "ctd",
+                "update"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ctd\": \"track.companyname.com\",\n  \"datasetId\": \"\",\n  \"description\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validate Custom Tracking Domain",
+          "request": {
+            "method": "POST",
+            "description": "Validate the given custom tracking domain.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/ctd/validate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "ctd",
+                "validate"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ctd\": \"track.companyname.com\",\n  \"datasetId\": \"\",\n  \"description\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Validate the given custom tracking domain.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/management/ctd/validate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "management",
+                    "ctd",
+                    "validate"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"ctd\": \"track.companyname.com\",\n  \"datasetId\": \"\",\n  \"description\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"responseCode\": 0,\n  \"responseMessage\": \"The custom tracking domain is available. You can proceed to add CNAME record for it through your domain provider.\",\n  \"messageType\": \"warning\",\n  \"suggestions\": [\n    {\n      \"type\": \"CNAME\",\n      \"host\": \"track\",\n      \"value\": \"pixel.leadboxer.com\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Custom Tracking Domain by Dataset ID",
+          "request": {
+            "method": "DELETE",
+            "description": "Delete custom tracking domain entry for the given dataset Id and ctd.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/ctd/:datasetId?ctd=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "ctd",
+                ":datasetId"
+              ],
+              "query": [
+                {
+                  "key": "ctd",
+                  "value": "",
+                  "description": "",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Custom Tracking Domain by Dataset ID",
+          "request": {
+            "method": "GET",
+            "description": "Get all custom tracking domains for a given dataset Id.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/ctd/:datasetId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "ctd",
+                ":datasetId"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Get all custom tracking domains for a given dataset Id.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/management/ctd/:datasetId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "management",
+                    "ctd",
+                    ":datasetId"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": ""
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n      \"ctd\": \"track.example.com\",\n      \"createdTimestamp\": 1796117400000,\n      \"modifiedTimestamp\": 1796117400000,\n      \"description\": \"Main website\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dataset Management",
+      "item": [
+        {
+          "name": "List Datasets",
+          "request": {
+            "method": "GET",
+            "description": "Lists the datasets of the account that owns the API key, oldest first. Use a datasetId from this list in calls such as Get Leads. Free: uses no credits.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/datasets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "datasets"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Lists the datasets of the account that owns the API key, oldest first. Use a datasetId from this list in calls such as Get Leads. Free: uses no credits.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/datasets",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "datasets"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"datasetId\": \"a1d90dccc04df83f26553dc753ed41f2\",\n      \"name\": \"www.example.com\",\n      \"createdAt\": \"2024-03-01T09:30:00Z\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add Dataset",
+          "request": {
+            "method": "POST",
+            "description": "Creates a new dataset in the account and associates it with the specified users.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/datasets?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "datasets"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "User email.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"humanName\": \"\",\n  \"timezone\": \"\",\n  \"userIds\": [\n    0\n  ],\n  \"emails\": [\n    \"\"\n  ],\n  \"sendEmail\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Creates a new dataset in the account and associates it with the specified users.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/datasets?email=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "datasets"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "User email.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"humanName\": \"\",\n  \"timezone\": \"\",\n  \"userIds\": [\n    0\n  ],\n  \"emails\": [\n    \"\"\n  ],\n  \"sendEmail\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"0123456789abcdef0123456789abcdef\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove Dataset",
+          "request": {
+            "method": "DELETE",
+            "description": "Deletes the specified dataset from the account.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/datasets/:datasetId?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "datasets",
+                ":datasetId"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Form Tracking",
+          "request": {
+            "method": "PUT",
+            "description": "Updates the form tracking configuration for the specified dataset, including enabling/disabling tracking, IP masking, and form input attributes.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/datasets/:datasetId/form-tracking?formTracking=false&allowIpMasking=false&formInputAttribute=&email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "datasets",
+                ":datasetId",
+                "form-tracking"
+              ],
+              "query": [
+                {
+                  "key": "formTracking",
+                  "value": "false",
+                  "description": "",
+                  "disabled": false
+                },
+                {
+                  "key": "allowIpMasking",
+                  "value": "false",
+                  "description": "",
+                  "disabled": false
+                },
+                {
+                  "key": "formInputAttribute",
+                  "value": "",
+                  "description": "",
+                  "disabled": false
+                },
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Dataset Name",
+          "request": {
+            "method": "PUT",
+            "description": "Updates the human-readable name of the specified dataset.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/datasets/:datasetId/name?humanName=&email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "datasets",
+                ":datasetId",
+                "name"
+              ],
+              "query": [
+                {
+                  "key": "humanName",
+                  "value": "",
+                  "description": "",
+                  "disabled": false
+                },
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": ""
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "LeadOperation",
+      "item": [
+        {
+          "name": "Assign Leads",
+          "request": {
+            "method": "PUT",
+            "description": "Assigns lead to a user.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/assign-leads",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "assign-leads"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leadId\": \"\",\n  \"datasetId\": \"\",\n  \"assignee\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Lead Tags",
+          "request": {
+            "method": "PUT",
+            "description": "Adds or removes lead tags for a specified lead.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/management/lead-tags",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "management",
+                "lead-tags"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"datasetId\": \"\",\n  \"leadId\": \"\",\n  \"leadTags\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "Unhide leads",
+          "request": {
+            "method": "DELETE",
+            "description": "Use this API to delete existing dataset exclusion rules.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/dataset-exclusion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "dataset-exclusion"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"\",\n  \"data\": \"\",\n  \"datasetId\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve leads exclusions",
+          "request": {
+            "method": "GET",
+            "description": "Use this API to retrieve dataset exclusion rules. ",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/dataset-exclusion?datasetId={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "dataset-exclusion"
+              ],
+              "query": [
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "",
+                  "disabled": false
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Use this API to retrieve dataset exclusion rules. ",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/dataset-exclusion?datasetId={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "dataset-exclusion"
+                  ],
+                  "query": [
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "",
+                      "disabled": false
+                    },
+                    {
+                      "key": "type",
+                      "value": "",
+                      "description": "",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"type\": \"organizationDomain\",\n      \"data\": [\n        \"example.com\"\n      ]\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Hide leads",
+          "request": {
+            "method": "POST",
+            "description": "Use this API to define exclusion rules for specific datasets. These rules allow you to hide leads based on different criteria, such as a specific identifier (use_id) or attributes like organizationName or organizationDomain. Each rule is created using a combination of type and data for a given dataset.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/dataset-exclusion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "dataset-exclusion"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"datasetId\": \"\",\n  \"type\": \"use_id\",\n  \"data\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retrieve Leads",
+          "request": {
+            "method": "GET",
+            "description": "Returns a list of leads in JSON format based on the provided filters and query parameters.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/leads?site={{datasetId}}&criteriaTimeFilter=&timeField=eventEsTimestamp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "leads"
+              ],
+              "query": [
+                {
+                  "key": "site",
+                  "value": "{{datasetId}}",
+                  "description": "The Dataset ID",
+                  "disabled": false
+                },
+                {
+                  "key": "search",
+                  "value": "*",
+                  "description": "Keyword or phrase to search across all searchable fields. Search is case-insensitive for text fields. Defaults to '*' to match all results.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "No of rows to return in response.",
+                  "disabled": true
+                },
+                {
+                  "key": "locale",
+                  "value": "en_US",
+                  "description": "Locale for formatting the 'prettyLastEvent' field in response. Determines the language and regional formatting (e.g., dates, text) returned by the API.",
+                  "disabled": true
+                },
+                {
+                  "key": "nextToken",
+                  "value": "",
+                  "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaTextFilter",
+                  "value": "",
+                  "description": "Text-based filter expression used to filter result fields. Format: field|operator|value. Multiple filters are comma-separated. Example: organizationName.raw|contains|Leadboxer. Allowed fields: organizationName.raw, organizationIndustryName.raw, organizationEmployeeCountRangeName.raw, organizationSalesVolumeCategoryName.raw, organizationCity.raw, organizationState.raw, organizationCountry.raw, last_city.raw, last_region_name.raw, last_country_name.raw, last_channel.raw, original_url.raw, referrer.raw, lead_tags.raw, organization_tags.raw, utm_filter. Allowed operators: is, isnot, contains, doesnotcontain, incategory, inregion, isunknown, hasanyvalue. To find a lead by email address, use the search parameter instead.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaNumberFilter",
+                  "value": "",
+                  "description": "Numeric filter expression used to filter results based on numeric fields. Format: field|operator|value. Multiple filters are comma-separated. Supported numeric operators include greaterthan, lessthan, is, isnot, between, and notbetween. The between and notbetween operators use the format min-max.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaTimeFilter",
+                  "value": "",
+                  "description": "Time-based filter expression used to filter results by time field. Format: field|operator|value.\n\nAllowed fields (same as `timeField` parameter):\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen\n\nSupported operators:\n- exactly   → integer value (0 = Today, 1 = Yesterday)\n- lessthan  → integer value (e.g. 6 = last 7 days)\n- between   → date range in format dd/MM/yyyy-dd/MM/yyyy\n\nLocale settings are taken into account while interpreting dates and returning results.",
+                  "disabled": false
+                },
+                {
+                  "key": "criteriaFieldFilter",
+                  "value": "",
+                  "description": "Field-based filter used to include leads based on field presence.\n\nFormat:\noperator|field1;field2\n\nAllowed operator:\n- hasanyvalue\n\nAllowed fields:\n- firstName\n- lastName\n- email\n\nMultiple fields can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaExitLinkFilter",
+                  "value": "",
+                  "description": "Exit link filter used to include or exclude leads based on exit link values.\n\nFormat:\nfield|operator|value\n\nSupported operators:\n- contains\n- is\n- isnot\n- doesnotcontain\n\nMultiple values can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaLeadscoreFilter",
+                  "value": "0",
+                  "description": "Minimum lead score threshold (optional). Only records with lead scores greater than the provided number (0–100) are returned.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaDisplayFilter",
+                  "value": "",
+                  "description": "Display filter used to control which types of leads are returned.\n\nSupported values:\n- company\n- person\n- unidentified\n\nSelecting 'unidentified' returns leads that could not be identified as a company or a person.\n\nMultiple values can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "timeField",
+                  "value": "eventEsTimestamp",
+                  "description": "Time field used for filtering.\n\nAllowed values:\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen",
+                  "disabled": false
+                },
+                {
+                  "key": "usePresetExclusionList",
+                  "value": "use_id",
+                  "description": "Use a preset exclusion list of criteria to exclude from result.",
+                  "disabled": true
+                },
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "timeZone",
+                  "value": "Europe/Amsterdam",
+                  "description": "Time zone used when parsing timestamps and evaluating time-based filters. \nIf not provided, the default time zone is Europe/Amsterdam.",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "",
+                  "description": "Sort results by a specific field and direction.\n\nFormat:\nfield|direction\n\nAllowed fields:\n- lastEvent\n- _score\n\nAllowed directions:\n- asc\n- desc",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Returns a list of leads in JSON format based on the provided filters and query parameters.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/leads?site={{datasetId}}&criteriaTimeFilter=&timeField=eventEsTimestamp",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "leads"
+                  ],
+                  "query": [
+                    {
+                      "key": "site",
+                      "value": "{{datasetId}}",
+                      "description": "The Dataset ID",
+                      "disabled": false
+                    },
+                    {
+                      "key": "search",
+                      "value": "*",
+                      "description": "Keyword or phrase to search across all searchable fields. Search is case-insensitive for text fields. Defaults to '*' to match all results.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "description": "No of rows to return in response.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "locale",
+                      "value": "en_US",
+                      "description": "Locale for formatting the 'prettyLastEvent' field in response. Determines the language and regional formatting (e.g., dates, text) returned by the API.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "nextToken",
+                      "value": "",
+                      "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaTextFilter",
+                      "value": "",
+                      "description": "Text-based filter expression used to filter result fields. Format: field|operator|value. Multiple filters are comma-separated. Example: organizationName.raw|contains|Leadboxer. Allowed fields: organizationName.raw, organizationIndustryName.raw, organizationEmployeeCountRangeName.raw, organizationSalesVolumeCategoryName.raw, organizationCity.raw, organizationState.raw, organizationCountry.raw, last_city.raw, last_region_name.raw, last_country_name.raw, last_channel.raw, original_url.raw, referrer.raw, lead_tags.raw, organization_tags.raw, utm_filter. Allowed operators: is, isnot, contains, doesnotcontain, incategory, inregion, isunknown, hasanyvalue. To find a lead by email address, use the search parameter instead.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaNumberFilter",
+                      "value": "",
+                      "description": "Numeric filter expression used to filter results based on numeric fields. Format: field|operator|value. Multiple filters are comma-separated. Supported numeric operators include greaterthan, lessthan, is, isnot, between, and notbetween. The between and notbetween operators use the format min-max.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaTimeFilter",
+                      "value": "",
+                      "description": "Time-based filter expression used to filter results by time field. Format: field|operator|value.\n\nAllowed fields (same as `timeField` parameter):\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen\n\nSupported operators:\n- exactly   → integer value (0 = Today, 1 = Yesterday)\n- lessthan  → integer value (e.g. 6 = last 7 days)\n- between   → date range in format dd/MM/yyyy-dd/MM/yyyy\n\nLocale settings are taken into account while interpreting dates and returning results.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "criteriaFieldFilter",
+                      "value": "",
+                      "description": "Field-based filter used to include leads based on field presence.\n\nFormat:\noperator|field1;field2\n\nAllowed operator:\n- hasanyvalue\n\nAllowed fields:\n- firstName\n- lastName\n- email\n\nMultiple fields can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaExitLinkFilter",
+                      "value": "",
+                      "description": "Exit link filter used to include or exclude leads based on exit link values.\n\nFormat:\nfield|operator|value\n\nSupported operators:\n- contains\n- is\n- isnot\n- doesnotcontain\n\nMultiple values can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaLeadscoreFilter",
+                      "value": "0",
+                      "description": "Minimum lead score threshold (optional). Only records with lead scores greater than the provided number (0–100) are returned.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaDisplayFilter",
+                      "value": "",
+                      "description": "Display filter used to control which types of leads are returned.\n\nSupported values:\n- company\n- person\n- unidentified\n\nSelecting 'unidentified' returns leads that could not be identified as a company or a person.\n\nMultiple values can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "timeField",
+                      "value": "eventEsTimestamp",
+                      "description": "Time field used for filtering.\n\nAllowed values:\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen",
+                      "disabled": false
+                    },
+                    {
+                      "key": "usePresetExclusionList",
+                      "value": "use_id",
+                      "description": "Use a preset exclusion list of criteria to exclude from result.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "userId",
+                      "value": "0",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "Europe/Amsterdam",
+                      "description": "Time zone used when parsing timestamps and evaluating time-based filters. \nIf not provided, the default time zone is Europe/Amsterdam.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort results by a specific field and direction.\n\nFormat:\nfield|direction\n\nAllowed fields:\n- lastEvent\n- _score\n\nAllowed directions:\n- asc\n- desc",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"organizationDomain\": \"example-domain.test\",\n      \"esScore\": \"88\",\n      \"lastEvent\": \"9999999999999\",\n      \"last_country_name\": \"Fakeland\",\n      \"last_region_name\": \"SampleRegion\",\n      \"last_city\": \"DemoCity\"\n    }\n  ],\n  \"metaData\": {\n    \"nextToken\": \"placeholder_next_token_123\",\n    \"rows\": 1,\n    \"totalRows\": 999,\n    \"queryTime\": {\n      \"timeZone\": \"UTC\",\n      \"queryTime\": 1111111111,\n      \"periodFromTime\": 1100000000,\n      \"periodToTime\": 1199999999\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Lead Events",
+          "request": {
+            "method": "GET",
+            "description": "Returns all events associated with a specific session ID. Results can be optionally filtered by segment.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/leads/events?sessionId=&limit=0&site={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "leads",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "sessionId",
+                  "value": "",
+                  "description": "Display data for the given sessionId. SessionId is a unique identifier of each session.",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "The minimum number of records to be displayed in the output.<br/>Range : 1 - 100",
+                  "disabled": false
+                },
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account",
+                  "disabled": true
+                },
+                {
+                  "key": "site",
+                  "value": "{{datasetId}}",
+                  "description": "Dataset ID (site) for which events are retrieved",
+                  "disabled": false
+                },
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "UserId associated with email",
+                  "disabled": true
+                },
+                {
+                  "key": "segmentId",
+                  "value": "0",
+                  "description": "",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Returns all events associated with a specific session ID. Results can be optionally filtered by segment.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/leads/events?sessionId=&limit=0&site={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "leads",
+                    "events"
+                  ],
+                  "query": [
+                    {
+                      "key": "sessionId",
+                      "value": "",
+                      "description": "Display data for the given sessionId. SessionId is a unique identifier of each session.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "0",
+                      "description": "The minimum number of records to be displayed in the output.<br/>Range : 1 - 100",
+                      "disabled": false
+                    },
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "Email associated with the account",
+                      "disabled": true
+                    },
+                    {
+                      "key": "site",
+                      "value": "{{datasetId}}",
+                      "description": "Dataset ID (site) for which events are retrieved",
+                      "disabled": false
+                    },
+                    {
+                      "key": "userId",
+                      "value": "0",
+                      "description": "UserId associated with email",
+                      "disabled": true
+                    },
+                    {
+                      "key": "segmentId",
+                      "value": "0",
+                      "description": "",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"event_id\": \"1796117400000.1234567890\",\n      \"session_id\": \"1796117400000.1234567890\",\n      \"use_id\": \"1796117400000.1234567890\",\n      \"site\": \"0123456789abcdef0123456789abcdef\",\n      \"type\": \"event\",\n      \"title\": \"Pricing\",\n      \"original_url\": \"https://www.example.com/pricing\",\n      \"root_url\": \"https://www.example.com/pricing\",\n      \"hostname\": \"www\",\n      \"domain\": \"example.com\",\n      \"path\": \"/pricing\",\n      \"duration\": \"42\",\n      \"ip_number\": \"203.0.113.10\",\n      \"eventEsTimestamp\": \"1796117400000\",\n      \"customEventInfo\": {}\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Leads (CSV)",
+          "request": {
+            "method": "GET",
+            "description": "Exports a filtered list of leads as a CSV file for download.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/leads/export?site={{datasetId}}&timeField=eventEsTimestamp",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "leads",
+                "export"
+              ],
+              "query": [
+                {
+                  "key": "site",
+                  "value": "{{datasetId}}",
+                  "description": "The Dataset ID",
+                  "disabled": false
+                },
+                {
+                  "key": "search",
+                  "value": "*",
+                  "description": "Keyword or phrase to search across all searchable fields. Search is case-insensitive for text fields. Defaults to '*' to match all results.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "No of rows to return in response.",
+                  "disabled": true
+                },
+                {
+                  "key": "locale",
+                  "value": "en_US",
+                  "description": "Locale for formatting the 'prettyLastEvent' field in response. Determines the language and regional formatting (e.g., dates, text) returned by the API.",
+                  "disabled": true
+                },
+                {
+                  "key": "nextToken",
+                  "value": "",
+                  "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaTextFilter",
+                  "value": "",
+                  "description": "Text-based filter expression used to filter result fields. Format: field|operator|value. Multiple filters are comma-separated. Example: organizationName.raw|contains|Leadboxer. Allowed fields: organizationName.raw, organizationIndustryName.raw, organizationEmployeeCountRangeName.raw, organizationSalesVolumeCategoryName.raw, organizationCity.raw, organizationState.raw, organizationCountry.raw, last_city.raw, last_region_name.raw, last_country_name.raw, last_channel.raw, original_url.raw, referrer.raw, lead_tags.raw, organization_tags.raw, utm_filter. Allowed operators: is, isnot, contains, doesnotcontain, incategory, inregion, isunknown, hasanyvalue. To find a lead by email address, use the search parameter instead.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaNumberFilter",
+                  "value": "",
+                  "description": "Numeric filter expression used to filter results based on numeric fields. Format: field|operator|value. Multiple filters are comma-separated. Supported numeric operators include greaterthan, lessthan, is, isnot, between, and notbetween. The between and notbetween operators use the format min-max.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaTimeFilter",
+                  "value": "",
+                  "description": "Time-based filter expression used to filter results by time field. Format: field|operator|value.\n\nAllowed fields (same as `timeField` parameter):\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen\n\nSupported operators:\n- exactly   → integer value (0 = Today, 1 = Yesterday)\n- lessthan  → integer value (e.g. 6 = last 7 days)\n- between   → date range in format dd/MM/yyyy-dd/MM/yyyy\n\nLocale settings are taken into account while interpreting dates and returning results.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaFieldFilter",
+                  "value": "",
+                  "description": "Field-based filter used to include leads based on field presence.\n\nFormat:\noperator|field1;field2\n\nAllowed operator:\n- hasanyvalue\n\nAllowed fields:\n- firstName\n- lastName\n- email\n\nMultiple fields can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaExitLinkFilter",
+                  "value": "",
+                  "description": "Exit link filter used to include or exclude leads based on exit link values.\n\nFormat:\nfield|operator|value\n\nSupported operators:\n- contains\n- is\n- isnot\n- doesnotcontain\n\nMultiple values can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaLeadscoreFilter",
+                  "value": "0",
+                  "description": "Minimum lead score threshold (optional). Only records with lead scores greater than the provided number (0–100) are returned.",
+                  "disabled": true
+                },
+                {
+                  "key": "criteriaDisplayFilter",
+                  "value": "",
+                  "description": "Display filter used to control which types of leads are returned.\n\nSupported values:\n- company\n- person\n- unidentified\n\nSelecting 'unidentified' returns leads that could not be identified as a company or a person.\n\nMultiple values can be provided using semicolons.",
+                  "disabled": true
+                },
+                {
+                  "key": "timeField",
+                  "value": "eventEsTimestamp",
+                  "description": "Time field used for filtering.\n\nAllowed values:\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen",
+                  "disabled": false
+                },
+                {
+                  "key": "usePresetExclusionList",
+                  "value": "use_id",
+                  "description": "Use a preset exclusion list of criteria to exclude from result.",
+                  "disabled": true
+                },
+                {
+                  "key": "dateFormat",
+                  "value": "yyyy-MM-dd HH:mm:ss",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "separator",
+                  "value": ",",
+                  "description": "Specifies the delimiter used to separate columns in the generated CSV file.",
+                  "disabled": true
+                },
+                {
+                  "key": "timeZone",
+                  "value": "Europe/Amsterdam",
+                  "description": "Time zone used when parsing timestamps and evaluating time-based filters. \nIf not provided, the default time zone is Europe/Amsterdam.",
+                  "disabled": true
+                },
+                {
+                  "key": "sortBy",
+                  "value": "",
+                  "description": "Sort results by a specific field and direction.\n\nFormat:\nfield|direction\n\nAllowed fields:\n- lastEvent\n- _score\n\nAllowed directions:\n- asc\n- desc",
+                  "disabled": true
+                },
+                {
+                  "key": "additionalCsvFields",
+                  "value": "eventEsTimestamp,organizationDomain,last_channel",
+                  "description": "Comma-separated list of column identifiers to be included in the CSV export.\nThe order of the values determines the column order in the generated CSV.\nAlways send this: without it the file is empty.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "CSV file generated successfully",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Exports a filtered list of leads as a CSV file for download.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/leads/export?site={{datasetId}}&timeField=eventEsTimestamp",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "leads",
+                    "export"
+                  ],
+                  "query": [
+                    {
+                      "key": "site",
+                      "value": "{{datasetId}}",
+                      "description": "The Dataset ID",
+                      "disabled": false
+                    },
+                    {
+                      "key": "search",
+                      "value": "*",
+                      "description": "Keyword or phrase to search across all searchable fields. Search is case-insensitive for text fields. Defaults to '*' to match all results.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "description": "No of rows to return in response.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "locale",
+                      "value": "en_US",
+                      "description": "Locale for formatting the 'prettyLastEvent' field in response. Determines the language and regional formatting (e.g., dates, text) returned by the API.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "nextToken",
+                      "value": "",
+                      "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaTextFilter",
+                      "value": "",
+                      "description": "Text-based filter expression used to filter result fields. Format: field|operator|value. Multiple filters are comma-separated. Example: organizationName.raw|contains|Leadboxer. Allowed fields: organizationName.raw, organizationIndustryName.raw, organizationEmployeeCountRangeName.raw, organizationSalesVolumeCategoryName.raw, organizationCity.raw, organizationState.raw, organizationCountry.raw, last_city.raw, last_region_name.raw, last_country_name.raw, last_channel.raw, original_url.raw, referrer.raw, lead_tags.raw, organization_tags.raw, utm_filter. Allowed operators: is, isnot, contains, doesnotcontain, incategory, inregion, isunknown, hasanyvalue. To find a lead by email address, use the search parameter instead.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaNumberFilter",
+                      "value": "",
+                      "description": "Numeric filter expression used to filter results based on numeric fields. Format: field|operator|value. Multiple filters are comma-separated. Supported numeric operators include greaterthan, lessthan, is, isnot, between, and notbetween. The between and notbetween operators use the format min-max.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaTimeFilter",
+                      "value": "",
+                      "description": "Time-based filter expression used to filter results by time field. Format: field|operator|value.\n\nAllowed fields (same as `timeField` parameter):\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen\n\nSupported operators:\n- exactly   → integer value (0 = Today, 1 = Yesterday)\n- lessthan  → integer value (e.g. 6 = last 7 days)\n- between   → date range in format dd/MM/yyyy-dd/MM/yyyy\n\nLocale settings are taken into account while interpreting dates and returning results.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaFieldFilter",
+                      "value": "",
+                      "description": "Field-based filter used to include leads based on field presence.\n\nFormat:\noperator|field1;field2\n\nAllowed operator:\n- hasanyvalue\n\nAllowed fields:\n- firstName\n- lastName\n- email\n\nMultiple fields can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaExitLinkFilter",
+                      "value": "",
+                      "description": "Exit link filter used to include or exclude leads based on exit link values.\n\nFormat:\nfield|operator|value\n\nSupported operators:\n- contains\n- is\n- isnot\n- doesnotcontain\n\nMultiple values can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaLeadscoreFilter",
+                      "value": "0",
+                      "description": "Minimum lead score threshold (optional). Only records with lead scores greater than the provided number (0–100) are returned.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "criteriaDisplayFilter",
+                      "value": "",
+                      "description": "Display filter used to control which types of leads are returned.\n\nSupported values:\n- company\n- person\n- unidentified\n\nSelecting 'unidentified' returns leads that could not be identified as a company or a person.\n\nMultiple values can be provided using semicolons.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "timeField",
+                      "value": "eventEsTimestamp",
+                      "description": "Time field used for filtering.\n\nAllowed values:\n- eventEsTimestamp : Last Seen\n- first_session_unix_timestamp : First Seen",
+                      "disabled": false
+                    },
+                    {
+                      "key": "usePresetExclusionList",
+                      "value": "use_id",
+                      "description": "Use a preset exclusion list of criteria to exclude from result.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "dateFormat",
+                      "value": "yyyy-MM-dd HH:mm:ss",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "userId",
+                      "value": "0",
+                      "description": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "separator",
+                      "value": ",",
+                      "description": "Specifies the delimiter used to separate columns in the generated CSV file.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "timeZone",
+                      "value": "Europe/Amsterdam",
+                      "description": "Time zone used when parsing timestamps and evaluating time-based filters. \nIf not provided, the default time zone is Europe/Amsterdam.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sortBy",
+                      "value": "",
+                      "description": "Sort results by a specific field and direction.\n\nFormat:\nfield|direction\n\nAllowed fields:\n- lastEvent\n- _score\n\nAllowed directions:\n- asc\n- desc",
+                      "disabled": true
+                    },
+                    {
+                      "key": "additionalCsvFields",
+                      "value": "eventEsTimestamp,organizationDomain,last_channel",
+                      "description": "Comma-separated list of column identifiers to be included in the CSV export.\nThe order of the values determines the column order in the generated CSV.\nAlways send this: without it the file is empty.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "eventEsTimestamp,\"organization domain\",\"channel (last)\"\n1796117400000,example.com,organic\n"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Lead Sessions",
+          "request": {
+            "method": "GET",
+            "description": "Returns all sessions associated with a specific lead ID. Results can be filtered by segment and time range.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/leads/sessions?leadId=&limit=0&site={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "leads",
+                "sessions"
+              ],
+              "query": [
+                {
+                  "key": "leadId",
+                  "value": "",
+                  "description": "Display data for the given leadId. LeadId is a unique identifier of each lead.",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "0",
+                  "description": "The minimum number of records to be displayed in the output.<br/>Range : 1 - 10000",
+                  "disabled": false
+                },
+                {
+                  "key": "site",
+                  "value": "{{datasetId}}",
+                  "description": "Dataset ID (site) for which sessions are retrieved",
+                  "disabled": false
+                },
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account",
+                  "disabled": true
+                },
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "UserId associated with email",
+                  "disabled": true
+                },
+                {
+                  "key": "segmentId",
+                  "value": "0",
+                  "description": "Filter results using a segment filters",
+                  "disabled": true
+                },
+                {
+                  "key": "minTime",
+                  "value": "0",
+                  "description": "Filter sessions by minimum session duration.",
+                  "disabled": true
+                },
+                {
+                  "key": "nextToken",
+                  "value": "",
+                  "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Returns all sessions associated with a specific lead ID. Results can be filtered by segment and time range.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/leads/sessions?leadId=&limit=0&site={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "leads",
+                    "sessions"
+                  ],
+                  "query": [
+                    {
+                      "key": "leadId",
+                      "value": "",
+                      "description": "Display data for the given leadId. LeadId is a unique identifier of each lead.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "0",
+                      "description": "The minimum number of records to be displayed in the output.<br/>Range : 1 - 10000",
+                      "disabled": false
+                    },
+                    {
+                      "key": "site",
+                      "value": "{{datasetId}}",
+                      "description": "Dataset ID (site) for which sessions are retrieved",
+                      "disabled": false
+                    },
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "Email associated with the account",
+                      "disabled": true
+                    },
+                    {
+                      "key": "userId",
+                      "value": "0",
+                      "description": "UserId associated with email",
+                      "disabled": true
+                    },
+                    {
+                      "key": "segmentId",
+                      "value": "0",
+                      "description": "Filter results using a segment filters",
+                      "disabled": true
+                    },
+                    {
+                      "key": "minTime",
+                      "value": "0",
+                      "description": "Filter sessions by minimum session duration.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "nextToken",
+                      "value": "",
+                      "description": "Token returned after each request, used to fetch the next page of results. Each token is valid for 10 minutes.",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"session_id\": \"1796117400000.1234567890\",\n      \"use_id\": \"1796117400000.1234567890\",\n      \"site\": \"0123456789abcdef0123456789abcdef\",\n      \"channel\": \"organic\",\n      \"original_url\": \"https://www.example.com/pricing\",\n      \"exit_root_url\": \"https://www.example.com/contact\",\n      \"exit_title\": \"Contact\",\n      \"browser\": \"Chrome\",\n      \"platform\": \"Windows 10\",\n      \"city\": \"Amsterdam\",\n      \"region_name\": \"North Holland\",\n      \"country_name\": \"Netherlands\",\n      \"country_code\": \"NL\",\n      \"timezone\": \"Europe/Amsterdam\",\n      \"ip_number\": \"203.0.113.10\",\n      \"eventEsTimestamp\": \"1796117400000\",\n      \"session_end_unix_timestamp\": \"1796117640000\"\n    }\n  ],\n  \"metaData\": {\n    \"nextToken\": \"placeholder_next_token_123\",\n    \"rows\": 1,\n    \"totalRows\": 3\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Lead Details",
+          "request": {
+            "method": "GET",
+            "description": "Returns detailed information for a single lead, identified by its lead ID.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/leads/:leadId?email=&site={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "leads",
+                ":leadId"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email address associated with the user's account.",
+                  "disabled": false
+                },
+                {
+                  "key": "site",
+                  "value": "{{datasetId}}",
+                  "description": "The Dataset ID from which the lead information should be retrieved.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "leadId",
+                  "value": "",
+                  "description": "Unique identifier of the lead whose information is being requested."
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Returns detailed information for a single lead, identified by its lead ID.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/leads/:leadId?email=&site={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "leads",
+                    ":leadId"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "Email address associated with the user's account.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "site",
+                      "value": "{{datasetId}}",
+                      "description": "The Dataset ID from which the lead information should be retrieved.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "leadId",
+                      "value": "",
+                      "description": "Unique identifier of the lead whose information is being requested."
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"esScore\": \"99\",\n  \"eventUnixTimestamp\": \"9999999999999\",\n  \"organizationCountry\": \"Exampleland\",\n  \"organizationTwitterUrl\": \"https://twitter.com/example_org\",\n  \"organizationCity\": \"Sampleville\",\n  \"organizationType\": \"placeholder_education\",\n  \"organizationYearFounded\": \"1900\",\n  \"organization_tags\": [\n    \"placeholder_tag_one\",\n    \"placeholder_tag_two\",\n    \"placeholder_tag_three\"\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Segment Preference",
+      "item": [
+        {
+          "name": "Remove Default Segment",
+          "request": {
+            "method": "DELETE",
+            "description": "Remove Default Segment for the user with the given Email under the given Dataset ID.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segment/preference?email=&datasetId={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segment",
+                "preference"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account. Default Segment for this user under the given dataset will be removed.",
+                  "disabled": false
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "Dataset ID from which default segment is to be removed.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Default Segment Users",
+          "request": {
+            "method": "GET",
+            "description": "Get the list of User IDs for whom the specified segment is set as the default under the given Dataset ID.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segment/preference?email=&segmentId=0&datasetId={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segment",
+                "preference"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                },
+                {
+                  "key": "segmentId",
+                  "value": "0",
+                  "description": "Segment ID for which you want to retrieve the list of users who have this segment set as default.",
+                  "disabled": false
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "Dataset ID under which the segment’s default users should be retrieved.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Get the list of User IDs for whom the specified segment is set as the default under the given Dataset ID.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/segment/preference?email=&segmentId=0&datasetId={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "segment",
+                    "preference"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "Email associated with the account.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "segmentId",
+                      "value": "0",
+                      "description": "Segment ID for which you want to retrieve the list of users who have this segment set as default.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "Dataset ID under which the segment’s default users should be retrieved.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    1001,\n    1002\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add/Update Default Segment for Users",
+          "request": {
+            "method": "PUT",
+            "description": "Sets the given Segment ID as the default segment for the provided list of User IDs under the specified Dataset ID.\nUsers included in the list will have their default segment added or updated accordingly.\nAny users not included in the list will have their existing default-segment association under this dataset removed.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segment/preference?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segment",
+                "preference"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"datasetId\": \"\",\n  \"segmentId\": 0,\n  \"users\": [\n    0\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Segments",
+      "item": [
+        {
+          "name": "Retrieve Segments for a Given Site",
+          "request": {
+            "method": "GET",
+            "description": "Fetches segments associated with a specified dataset and account, for a user identified by email.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segments?email=&datasetId={{datasetId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segments"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "The email address of the user making the request.",
+                  "disabled": false
+                },
+                {
+                  "key": "accountId",
+                  "value": "",
+                  "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                  "disabled": true
+                },
+                {
+                  "key": "datasetId",
+                  "value": "{{datasetId}}",
+                  "description": "The dataset for which to fetch segments.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Fetches segments associated with a specified dataset and account, for a user identified by email.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/segments?email=&datasetId={{datasetId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "segments"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "The email address of the user making the request.",
+                      "disabled": false
+                    },
+                    {
+                      "key": "accountId",
+                      "value": "",
+                      "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "datasetId",
+                      "value": "{{datasetId}}",
+                      "description": "The dataset for which to fetch segments.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"smartlistId\": 56590,\n      \"userId\": 1001,\n      \"name\": \"Returning Dutch companies\",\n      \"type\": \"ACCOUNT\",\n      \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n      \"textFilter\": \"last_country_name|is|Netherlands\",\n      \"numberFilter\": \"total_number_visits|greaterthan|5\",\n      \"displayFilter\": \"company\",\n      \"notificationType\": \"DAILY\",\n      \"notificationMailIds\": \"jane@example.com\",\n      \"format\": \"html\",\n      \"sortBy\": \"_score\",\n      \"sortOrder\": \"desc\",\n      \"createdTimestamp\": \"2026-12-01T09:30:00Z\",\n      \"modifiedTimestamp\": \"2026-12-01T09:30:00Z\",\n      \"default\": false,\n      \"favourite\": false\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a New Segment",
+          "request": {
+            "method": "POST",
+            "description": "Creates a new segmentRequest for the specified account and dataset using the provided configuration. This includes applying filters and setting up any email notification preferences.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segments?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segments"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "The email address of the user creating the segmentRequest.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"accountId\": \"\",\n  \"datasetId\": \"\",\n  \"type\": \"USER\",\n  \"textFilter\": \"\",\n  \"numberFilter\": \"\",\n  \"timeFilter\": \"\",\n  \"fieldFilter\": \"\",\n  \"exitLinkFilter\": \"exitLinkFilter|contains|leads\",\n  \"leadscoreFilter\": 0,\n  \"displayFilter\": \"\",\n  \"fromFilter\": \"\",\n  \"owner\": \"\",\n  \"hidden\": \"\",\n  \"search\": \"\",\n  \"emailView\": \"LEAD\",\n  \"notificationType\": \"DAILY\",\n  \"notificationMailIds\": \"user1@example.com,user2@example.com\",\n  \"mailTemplate\": \"Weekly Lead Summary\",\n  \"format\": \"html\",\n  \"dayOfWeek\": 1,\n  \"additionalCsvFields\": \"email,companyName,jobTitle\",\n  \"sortBy\": \"_score\",\n  \"sortOrder\": \"desc\",\n  \"viewType\": \"B2B\",\n  \"list\": \"\",\n  \"timeField\": \"\",\n  \"csvSetName\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Creates a new segmentRequest for the specified account and dataset using the provided configuration. This includes applying filters and setting up any email notification preferences.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/segments?email=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "segments"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "The email address of the user creating the segmentRequest.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"\",\n  \"accountId\": \"\",\n  \"datasetId\": \"\",\n  \"type\": \"USER\",\n  \"textFilter\": \"\",\n  \"numberFilter\": \"\",\n  \"timeFilter\": \"\",\n  \"fieldFilter\": \"\",\n  \"exitLinkFilter\": \"exitLinkFilter|contains|leads\",\n  \"leadscoreFilter\": 0,\n  \"displayFilter\": \"\",\n  \"fromFilter\": \"\",\n  \"owner\": \"\",\n  \"hidden\": \"\",\n  \"search\": \"\",\n  \"emailView\": \"LEAD\",\n  \"notificationType\": \"DAILY\",\n  \"notificationMailIds\": \"user1@example.com,user2@example.com\",\n  \"mailTemplate\": \"Weekly Lead Summary\",\n  \"format\": \"html\",\n  \"dayOfWeek\": 1,\n  \"additionalCsvFields\": \"email,companyName,jobTitle\",\n  \"sortBy\": \"_score\",\n  \"sortOrder\": \"desc\",\n  \"viewType\": \"B2B\",\n  \"list\": \"\",\n  \"timeField\": \"\",\n  \"csvSetName\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": 56590\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Segment User",
+          "request": {
+            "method": "PUT",
+            "description": "Updates the user associated with the segment, which allow that user to access the segment.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segments/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segments",
+                "user"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"segmentId\": 0,\n  \"userId\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Segment",
+          "request": {
+            "method": "DELETE",
+            "description": "To delete specified segment.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segments/:segmentId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segments",
+                ":segmentId"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "segmentId",
+                  "value": "0",
+                  "description": "Segment ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Existing Segment",
+          "request": {
+            "method": "PUT",
+            "description": "Update an existing segment with the given configuration. Use this endpoint to update filter criteria, email preferences etc.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/segments/:segmentId?segmentName=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "segments",
+                ":segmentId"
+              ],
+              "query": [
+                {
+                  "key": "segmentName",
+                  "value": "",
+                  "description": "Segment Name",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "segmentId",
+                  "value": "0",
+                  "description": "Segment ID"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"\",\n  \"type\": \"USER\",\n  \"textFilter\": \"\",\n  \"numberFilter\": \"\",\n  \"timeFilter\": \"\",\n  \"fieldFilter\": \"\",\n  \"exitLinkFilter\": \"exitLinkFilter|contains|leads\",\n  \"leadscoreFilter\": 0,\n  \"displayFilter\": \"\",\n  \"fromFilter\": \"\",\n  \"owner\": \"\",\n  \"hidden\": \"\",\n  \"search\": \"*\",\n  \"emailView\": \"LEAD\",\n  \"notificationType\": \"DAILY\",\n  \"notificationMailIds\": \"user1@example.com,user2@example.com\",\n  \"mailTemplate\": \"Weekly Lead Summary\",\n  \"format\": \"html\",\n  \"dayOfWeek\": 1,\n  \"additionalCsvFields\": \"email,companyName,jobTitle\",\n  \"sortBy\": \"_score\",\n  \"sortOrder\": \"desc\",\n  \"viewType\": \"B2B\",\n  \"timeField\": \"\",\n  \"list\": \"\",\n  \"csvSetName\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Create or Associate User",
+          "request": {
+            "method": "POST",
+            "description": "Creates a new user or associates an existing user with an account, depending on the provided data.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"\",\n  \"firstName\": \"\",\n  \"lastName\": \"\",\n  \"accountId\": \"\",\n  \"timezone\": \"\",\n  \"datasetIds\": [\n    \"\"\n  ],\n  \"sendEmail\": false,\n  \"clientId\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Datasets",
+          "request": {
+            "method": "GET",
+            "description": "Returns the list of datasets the authenticated user has access to.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/datasets?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "datasets"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Returns the list of datasets the authenticated user has access to.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/users/datasets?email=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "users",
+                    "datasets"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "Email associated with the account.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n      \"humanName\": \"www.example.com\",\n      \"timezone\": \"Europe/Amsterdam\",\n      \"formTracking\": true,\n      \"formInputAttribute\": \"name\",\n      \"allowIpMasking\": false,\n      \"createdTimestamp\": \"2026-12-01T09:30:00Z\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "description": "Removes a user from the account and revokes access to all associated resources.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:userId?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":userId"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email of the user performing the removal action.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "ID of the user to be removed from the account."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resend User Invitation",
+          "request": {
+            "method": "GET",
+            "description": "Resends an invitation email to the specified user.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:userId/invite/resend?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":userId",
+                "invite",
+                "resend"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "Email associated with the account.",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "ID of the user whose invitation is being resent."
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Name",
+          "request": {
+            "method": "PUT",
+            "description": "Updates the display name of an existing user.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/users/:userId/name",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                ":userId",
+                "name"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "0",
+                  "description": "Unique ID of the user to be updated."
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"\",\n  \"lastName\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "UserDatasets",
+      "item": [
+        {
+          "name": "Remove User Dataset",
+          "request": {
+            "method": "DELETE",
+            "description": "Disassociates a user from a dataset. This operation will prevent the user from accessing the specified dataset.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/user-datasets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "user-datasets"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 0,\n  \"datasetId\": \"\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Fetch User Datasets",
+          "request": {
+            "method": "GET",
+            "description": "Retrieves the datasets associated with a user for the given account. This provides details about the user's datasets under their account.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/user-datasets?email=",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "user-datasets"
+              ],
+              "query": [
+                {
+                  "key": "accountId",
+                  "value": "",
+                  "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                  "disabled": true
+                },
+                {
+                  "key": "email",
+                  "value": "",
+                  "description": "The email address of the user for whom datasets are being fetched.",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "Retrieves the datasets associated with a user for the given account. This provides details about the user's datasets under their account.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/user-datasets?email=",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "user-datasets"
+                  ],
+                  "query": [
+                    {
+                      "key": "accountId",
+                      "value": "",
+                      "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "email",
+                      "value": "",
+                      "description": "The email address of the user for whom datasets are being fetched.",
+                      "disabled": false
+                    }
+                  ],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"user\": {\n        \"userId\": 1001,\n        \"email\": \"jane@example.com\",\n        \"firstName\": \"Jane\",\n        \"lastName\": \"Doe\",\n        \"role\": \"Admin\"\n      },\n      \"site\": {\n        \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n        \"humanName\": \"www.example.com\",\n        \"timezone\": \"Europe/Amsterdam\",\n        \"formTracking\": true,\n        \"formInputAttribute\": \"name\",\n        \"allowIpMasking\": false,\n        \"createdTimestamp\": \"2026-12-01T09:30:00Z\"\n      }\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add User Dataset",
+          "request": {
+            "method": "POST",
+            "description": "Associates a user with a dataset. This operation allows the user to access and work with the specified dataset.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/user-datasets",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "user-datasets"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 0,\n  \"datasetId\": \"\",\n  \"timezone\": \"\",\n  \"sendEmail\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "List Event Types",
+          "request": {
+            "method": "GET",
+            "description": "The events a webhook can subscribe to.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhook-event-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhook-event-types"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "The events a webhook can subscribe to.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhook-event-types",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhook-event-types"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"type\": \"lead\",\n      \"description\": \"A lead of the webhook's dataset entered the webhook's segment, got new tags or started a new visit. 1 credit per delivered event.\"\n    },\n    {\n      \"type\": \"credits.threshold_reached\",\n      \"description\": \"The account used 80% or 100% of its credits in the current billing period. Free.\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Webhooks",
+          "request": {
+            "method": "GET",
+            "description": "All webhooks of your account.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks"
+              ],
+              "query": [],
+              "variable": []
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "All webhooks of your account.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks"
+                  ],
+                  "query": [],
+                  "variable": []
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"wh_0123456789abcdef0123456789abcdef\",\n      \"url\": \"https://hooks.example.com/leadboxer\",\n      \"description\": \"CRM sync\",\n      \"eventTypes\": [\n        \"lead\"\n      ],\n      \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n      \"segmentId\": 56590,\n      \"triggers\": [\n        \"segment_entered\"\n      ],\n      \"status\": \"enabled\",\n      \"createdAt\": \"2026-12-01T09:30:00Z\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a Webhook",
+          "request": {
+            "method": "POST",
+            "description": "Creates a webhook. The answer holds the signing secret, which is shown only once. An account can have at most 10 webhooks. Each delivered lead event costs 1 credit; test messages, credit alerts and failed attempts are free.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"description\": \"CRM sync\",\n  \"status\": \"enabled\",\n  \"datasetId\": \"\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Webhook created. Store the secret now.",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Creates a webhook. The answer holds the signing secret, which is shown only once. An account can have at most 10 webhooks. Each delivered lead event costs 1 credit; test messages, credit alerts and failed attempts are free.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"description\": \"CRM sync\",\n  \"status\": \"enabled\",\n  \"datasetId\": \"\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"wh_0123456789abcdef0123456789abcdef\",\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"description\": \"CRM sync\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ],\n  \"status\": \"enabled\",\n  \"createdAt\": \"2026-12-01T09:30:00Z\",\n  \"secret\": \"whsec_MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete a Webhook",
+          "request": {
+            "method": "DELETE",
+            "description": "Deletes the webhook and its deliveries. Messages that wait for a retry are not sent.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get a Webhook",
+          "request": {
+            "method": "GET",
+            "description": "One webhook, without its signing secret.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "One webhook, without its signing secret.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"wh_0123456789abcdef0123456789abcdef\",\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"description\": \"CRM sync\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ],\n  \"status\": \"enabled\",\n  \"createdAt\": \"2026-12-01T09:30:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update a Webhook",
+          "request": {
+            "method": "PATCH",
+            "description": "Changes only the fields you send. Use status to turn a webhook on or off.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"description\": \"CRM sync\",\n  \"status\": \"enabled\",\n  \"datasetId\": \"\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "description": "Changes only the fields you send. Use status to turn a webhook on or off.",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"description\": \"CRM sync\",\n  \"status\": \"enabled\",\n  \"datasetId\": \"\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"wh_0123456789abcdef0123456789abcdef\",\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"description\": \"CRM sync\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ],\n  \"status\": \"enabled\",\n  \"createdAt\": \"2026-12-01T09:30:00Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Deliveries",
+          "request": {
+            "method": "GET",
+            "description": "The latest deliveries of a webhook, newest first. Delivery records are kept for 30 days.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id/deliveries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id",
+                "deliveries"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Number of deliveries, 1 to 100",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "description": "The latest deliveries of a webhook, newest first. Delivery records are kept for 30 days.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id/deliveries",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "deliveries"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "description": "Number of deliveries, 1 to 100",
+                      "disabled": true
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"data\": [\n    {\n      \"id\": \"msg_63b8db989b8f4e68a49694e999344a7e\",\n      \"eventType\": \"lead\",\n      \"status\": \"succeeded\",\n      \"attempts\": 1,\n      \"lastStatusCode\": 200,\n      \"lastAttemptAt\": \"2026-12-01T09:31:02Z\",\n      \"createdAt\": \"2026-12-01T09:31:01Z\"\n    }\n  ],\n  \"metaData\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retry a Delivery",
+          "request": {
+            "method": "POST",
+            "description": "Queues a delivery to be sent once more, normally within a minute. Works for 7 days, while the message is kept.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id/deliveries/:deliveryId/retry",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id",
+                "deliveries",
+                ":deliveryId",
+                "retry"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                },
+                {
+                  "key": "deliveryId",
+                  "value": "",
+                  "description": "Delivery id"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delivery queued.",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Queues a delivery to be sent once more, normally within a minute. Works for 7 days, while the message is kept.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id/deliveries/:deliveryId/retry",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "deliveries",
+                    ":deliveryId",
+                    "retry"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    },
+                    {
+                      "key": "deliveryId",
+                      "value": "",
+                      "description": "Delivery id"
+                    }
+                  ]
+                }
+              },
+              "code": 202,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"msg_63b8db989b8f4e68a49694e999344a7e\",\n  \"eventType\": \"lead\",\n  \"status\": \"pending\",\n  \"attempts\": 6,\n  \"lastStatusCode\": 500,\n  \"lastAttemptAt\": \"2026-12-01T09:31:02Z\",\n  \"nextAttemptAt\": \"2026-12-01T09:40:00Z\",\n  \"createdAt\": \"2026-12-01T09:31:01Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Rotate the Signing Secret",
+          "request": {
+            "method": "POST",
+            "description": "Replaces the signing secret at once and returns the new one. Messages sent from now on are signed with it.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id/rotate-secret",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id",
+                "rotate-secret"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Replaces the signing secret at once and returns the new one. Messages sent from now on are signed with it.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id/rotate-secret",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "rotate-secret"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"wh_0123456789abcdef0123456789abcdef\",\n  \"url\": \"https://hooks.example.com/leadboxer\",\n  \"description\": \"CRM sync\",\n  \"eventTypes\": [\n    \"lead\"\n  ],\n  \"datasetId\": \"0123456789abcdef0123456789abcdef\",\n  \"segmentId\": 56590,\n  \"triggers\": [\n    \"segment_entered\"\n  ],\n  \"status\": \"enabled\",\n  \"createdAt\": \"2026-12-01T09:30:00Z\",\n  \"secret\": \"whsec_MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Send a Test Message",
+          "request": {
+            "method": "POST",
+            "description": "Sends a webhook.test message now and returns the result. Free, tried once, and it also works on a disabled webhook.",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/webhooks/:id/test",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "webhooks",
+                ":id",
+                "test"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "",
+                  "description": "Webhook id"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "POST",
+                "description": "Sends a webhook.test message now and returns the result. Free, tried once, and it also works on a disabled webhook.",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/v1/webhooks/:id/test",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "webhooks",
+                    ":id",
+                    "test"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "",
+                      "description": "Webhook id"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "body": "{\n  \"id\": \"msg_63b8db989b8f4e68a49694e999344a7e\",\n  \"eventType\": \"webhook.test\",\n  \"status\": \"succeeded\",\n  \"attempts\": 1,\n  \"lastStatusCode\": 200,\n  \"lastAttemptAt\": \"2026-12-01T09:31:02Z\",\n  \"createdAt\": \"2026-12-01T09:31:01Z\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
