@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - { package-ecosystem: npm, directory: /starters/nextjs-enrich-signup, schedule: { interval: monthly }, groups: { all: { patterns: ['*'] } } }
+  - { package-ecosystem: npm, directory: /starters/cloudflare-worker-visitor-company, schedule: { interval: monthly }, groups: { all: { patterns: ['*'] } } }
+  - { package-ecosystem: pip, directory: /starters/fastapi-webhooks, schedule: { interval: monthly }, groups: { all: { patterns: ['*'] } } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }

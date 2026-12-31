@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "visitor-company",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true }
+
+  // Put the Worker in front of your own site. The domain must be on Cloudflare.
+  // "routes": [{ "pattern": "www.example.com/*", "zone_name": "example.com" }]
+}
