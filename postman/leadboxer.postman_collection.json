@@ -43,7 +43,7 @@
       "name": "Lookup API",
       "item": [
         {
-          "name": "Company Enrichment (Domain Lookup)",
+          "name": "Domain Lookup",
           "request": {
             "method": "GET",
             "description": "Retrieve organization details associated with a domain name. Provide a clean domain name (e.g., leadboxer.com) without protocol or www prefix.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization core details\n- organizationName\n- organizationDomain\n- organizationDomainAliases\n- organizationType\n- organizationStatus\n- organizationSource\n- organizationReportDate\n\nOrganization description\n- organizationDescription\n- organizationDescriptionShort\n\nOrganization industry & size\n- organizationIndustryCode\n- organizationIndustryGroup\n- organizationIndustryName\n- organizationEmployeeCountRangeCode\n- organizationEmployeeCountRangeName\n\nOrganization address\n- organizationAddress.organizationStreetName\n- organizationAddress.organizationCity\n- organizationAddress.organizationState\n- organizationAddress.organizationPostalCode\n- organizationAddress.organizationCountry\n- organizationAddress.organizationCountryCode\n- organizationAddress.organizationPhone\n\nOrganization social links\n- organizationSocialLinks.organizationLinkedinUrl\n\nOrganization specialties\n- organizationSpecialties",
@@ -118,7 +118,7 @@
           "name": "Email Lookup (GET)",
           "request": {
             "method": "GET",
-            "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.",
+            "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs. Available on every plan. Credits are only consumed when a profile is found.",
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/v1/email-lookup?email=jane.doe@leadboxer.com",
@@ -175,7 +175,7 @@
               "name": "Successfully retrieved contact profile",
               "originalRequest": {
                 "method": "GET",
-                "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.",
+                "description": "Same as POST /v1/email-lookup, with the email and the optional hints as query parameters, for consistency with the IP and domain lookups. Prefer POST where possible: with GET the email address ends up in URLs, browser history and server logs. Available on every plan. Credits are only consumed when a profile is found.",
                 "header": [],
                 "url": {
                   "raw": "{{baseUrl}}/v1/email-lookup?email=jane.doe@leadboxer.com",
@@ -238,7 +238,7 @@
           "name": "Email Lookup",
           "request": {
             "method": "POST",
-            "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
+            "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching. Available on every plan. Credits are only consumed when a profile is found.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
             "header": [
               {
                 "key": "Content-Type",
@@ -279,7 +279,7 @@
               "name": "Successfully retrieved contact profile",
               "originalRequest": {
                 "method": "POST",
-                "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching.\n\nCredits: 50 per lookup, charged only when a profile is found. A lookup that finds no profile (404) is free.\n\nAvailable on every plan.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
+                "description": "Retrieve the professional profile of a contact by email address. Only the email is required; name and company are optional hints that improve matching. Available on every plan. Credits are only consumed when a profile is found.\n\nThe same lookup is also available as GET /v1/email-lookup?email=..., but POST is recommended because it keeps the email address out of URLs and server logs.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nContact details\n- email\n- fullName\n- headline\n- linkedinUrl\n- seniority\n- jobFunction\n- location\n\nLanguages\n- languages[].name\n- languages[].proficiency\n\nExperience\n- experience[].title\n- experience[].companyName\n- experience[].startYear\n- experience[].endYear\n- experience[].current",
                 "header": [
                   {
                     "key": "Content-Type",
@@ -323,7 +323,7 @@
           ]
         },
         {
-          "name": "IP to Company Lookup",
+          "name": "IP Address Lookup",
           "request": {
             "method": "GET",
             "description": "Retrieve detailed information about an IP address, including organization, geolocation, ISP details, and metadata.\n\nReturned Data\nWhen a match is found, the following fields are returned:\n\nOrganization fields\n- ipDomain\n- ipOrganization\n\nGeo location fields\n- ipCountryName\n- ipCountryCode\n- ipRegionName\n- ipCity\n- ipSubContinent\n- ipLatitude\n- ipLongitude\n- ipTimezone\n\nIP address details\n- ipIsp\n- ipRange\n- ipUsageType\n\nMeta data\n- searchIp\n- searchResponseTimeMs",
@@ -1224,6 +1224,18 @@
                   "value": "false",
                   "description": "",
                   "disabled": false
+                },
+                {
+                  "key": "partialFormTracking",
+                  "value": "false",
+                  "description": "",
+                  "disabled": true
+                },
+                {
+                  "key": "contactEnrichment",
+                  "value": "false",
+                  "description": "",
+                  "disabled": true
                 },
                 {
                   "key": "allowIpMasking",
@@ -2616,7 +2628,7 @@
                 {
                   "key": "accountId",
                   "value": "",
-                  "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                  "description": "The Leadboxer account ID associated with the segments. Optional: the account of the API key is used when it is left out, and another account's ID is refused with 403.",
                   "disabled": true
                 },
                 {
@@ -2655,7 +2667,7 @@
                     {
                       "key": "accountId",
                       "value": "",
-                      "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                      "description": "The Leadboxer account ID associated with the segments. Optional: the account of the API key is used when it is left out, and another account's ID is refused with 403.",
                       "disabled": true
                     },
                     {
@@ -3159,7 +3171,7 @@
                 {
                   "key": "accountId",
                   "value": "",
-                  "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                  "description": "The unique identifier for the user's account. Optional: the account of the API key is used when it is left out, and another account's ID is refused with 403.",
                   "disabled": true
                 },
                 {
@@ -3192,7 +3204,7 @@
                     {
                       "key": "accountId",
                       "value": "",
-                      "description": "Optional. The account of the API key is used when it is left out; another account's ID is refused with 403.",
+                      "description": "The unique identifier for the user's account. Optional: the account of the API key is used when it is left out, and another account's ID is refused with 403.",
                       "disabled": true
                     },
                     {
