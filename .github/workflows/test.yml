@@ -29,11 +29,6 @@ jobs:
           LEADBOXER_API_KEY: ${{ secrets.LEADBOXER_API_KEY }}
           LEADBOXER_TEST_EMAIL: ${{ secrets.LEADBOXER_TEST_EMAIL }}
         run: python tests/test_lookups.py --live
-      - name: The Postman collection matches the live API spec
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          python postman/make_collection.py
-          git diff --stat --exit-code postman || { echo "The API changed. Run postman/make_collection.py and commit the result."; exit 1; }
 
   starters:
     runs-on: ubuntu-latest

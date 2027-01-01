@@ -1,0 +1,39 @@
+name: postman
+
+# Keeps the public Postman collection the same as the live API.
+on:
+  schedule:
+    - cron: '40 5 * * *' # every day; does nothing when the API has not changed
+  workflow_dispatch: # publishes always
+
+permissions:
+  contents: write
+
+concurrency: postman
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: python postman/make_collection.py
+      - id: changed
+        run: git diff --stat --exit-code postman || echo "yes=true" >> "$GITHUB_OUTPUT"
+      - name: Update Postman
+        if: steps.changed.outputs.yes || github.event_name == 'workflow_dispatch'
+        env:
+          POSTMAN_API_KEY: ${{ secrets.POSTMAN_API_KEY }}
+          POSTMAN_COLLECTION_UID: 7273111-bfecd695-ab4f-40e8-9ddd-37610608aae5
+        run: python postman/publish.py ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
+      # After Postman, so that a failed update is tried again the next day.
+      - name: Save the new file
+        if: steps.changed.outputs.yes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'LEAD-6977: Update the Postman collection from the live API spec' postman/leadboxer.postman_collection.json
+          git push
