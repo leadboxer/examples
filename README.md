@@ -41,7 +41,7 @@ A lookup that finds nothing is free. Python needs `pip install -r lookups/python
 
 ## Postman
 
-Fork the collection from our [public Postman workspace](https://www.postman.com/leadboxer/leadboxer/overview), or import [postman/leadboxer.postman_collection.json](postman/leadboxer.postman_collection.json), and set the variable `apiKey`. The collection is made from the [API spec](https://api.leadboxer.com/v3/api-docs) and has every call.
+Fork the collection from our [public Postman workspace](https://www.postman.com/leadboxer/leadboxer/overview), or import [postman/leadboxer.postman_collection.json](postman/leadboxer.postman_collection.json), and set the variable `apiKey`. The collection is made from the [API spec](https://api.leadboxer.com/v3/api-docs), has every call and is updated every day.
 
 ## Good to know
 
